@@ -1,9 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Three Crowns</title>
-<meta name="description" content="The world's leading mercantile, naval, and land power from the Bronze Age to the present, on one interactive timeline. One world chart plus nine regional editions.">
+<meta name="description" content="The world's leading mercantile, naval, and land power from the Bronze Age to 2026, on one interactive timeline. One world chart plus nine regional editions.">
 <meta property="og:title" content="The Three Crowns">
-<meta property="og:description" content="Who led trade, ruled the sea, and won on land, from the Bronze Age to now. One world chart plus nine regional editions.">
+<meta property="og:description" content="Who led trade, ruled the sea, and won on land, from the Bronze Age to 2026. One world chart plus nine regional editions.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
@@ -90,112 +93,6 @@ h1{
 .byline{color:var(--muted); font-size:13px; margin:0 0 20px; letter-spacing:.02em}
 .byline a{color:var(--muted); text-decoration:underline; text-underline-offset:2px}
 .byline a:hover{color:var(--ink)}
-.howto{
-  font-size:13px; color:var(--muted); max-width:78ch;
-  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
-  padding:10px 0; margin-bottom:14px;
-}
-.howto b{color:var(--ink); font-weight:600}
-.legend{display:flex; flex-wrap:wrap; gap:4px 14px; padding:2px 0 8px; font-size:12px; color:var(--muted)}
-.lg{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
-.lg i{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none}
-.lg.hatch i{
-  background:repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px);
-  opacity:.7;
-}
-.regiontabs{
-  position:sticky; top:0; z-index:22;
-  display:flex; flex-wrap:wrap; gap:5px;
-  background:color-mix(in srgb, var(--surface) 97%, transparent);
-  padding:8px 0 7px; border-bottom:1px solid var(--hair);
-}
-.rt{
-  font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
-  border:1px solid var(--hair); border-radius:12px; padding:2px 11px;
-  color:var(--muted); cursor:pointer; background:transparent; font-family:inherit;
-}
-.rt.on{background:var(--ink); color:var(--surface); border-color:var(--ink); font-weight:600}
-.rt:not(.on):hover{border-color:var(--muted)}
-.colhead{
-  position:sticky; top:39px; z-index:20;
-  display:grid; grid-template-columns:var(--railw) 1fr 1fr 1fr 30px; gap:0 6px;
-  background:color-mix(in srgb, var(--surface) 97%, transparent);
-  border-bottom:1px solid var(--hair); padding:8px 0 6px;
-}
-.colhead .th{font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
-.colhead .td{font-size:11px; color:var(--muted); letter-spacing:0; text-transform:none; font-weight:400}
-.chart{
-  position:relative;
-  display:grid; grid-template-columns:var(--railw) 1fr 1fr 1fr 30px; gap:0 6px;
-}
-.chart,.colhead{--railw:84px}
-@media (max-width:640px){ .chart,.colhead{--railw:58px} .rail .tick span{font-size:9px} }
-.gridlayer{position:absolute; inset:0; z-index:0; pointer-events:none}
-.gl{position:absolute; left:0; right:0; height:1px; background:var(--hair); opacity:.55}
-.gl.era{opacity:1; background:color-mix(in srgb, var(--ink) 28%, var(--surface))}
-.rail{position:relative; z-index:2}
-.tick{position:absolute; right:6px; transform:translateY(-50%); font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; background:var(--surface); padding:0 3px; line-height:1.2}
-.eralbl{
-  position:absolute; left:0; writing-mode:vertical-rl; transform:rotate(180deg);
-  font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
-  opacity:.85;
-}
-.scalechip{position:absolute; right:6px; font-size:9px; color:var(--muted); opacity:.8; transform:translateY(2px); font-style:italic}
-.col{position:relative; z-index:1; min-width:0}
-.seg{
-  position:absolute; left:0; right:0; overflow:hidden;
-  border:1px solid color-mix(in srgb, var(--ink) 13%, transparent);
-  border-radius:3px;
-  background:color-mix(in oklab, var(--c) var(--mix), var(--surface));
-  padding:2px 6px 2px 11px; cursor:default;
-}
-.seg.alt{background:color-mix(in oklab, var(--c) var(--mixalt), var(--surface))}
-.seg::before{
-  content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
-  background:var(--c);
-}
-.seg.contested::before{
-  background:repeating-linear-gradient(180deg, var(--c) 0 7px, transparent 7px 12px);
-}
-.seg.noleader{
-  --c:var(--muted);
-  background:
-    repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--muted) 13%, transparent) 5px 6px),
-    color-mix(in oklab, var(--muted) 7%, var(--surface));
-}
-.seg.noleader .nm{color:var(--muted); font-weight:500; font-style:italic}
-.seg:hover, .seg.pin{border-color:color-mix(in srgb, var(--ink) 45%, transparent); z-index:5}
-.seg .nm{font-weight:650; font-size:12.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.seg .nm sup{font-size:9px; color:var(--muted); font-weight:400}
-.seg .yr{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.seg .nt{font-size:11px; color:var(--muted); line-height:1.35; margin-top:2px;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.seg.h-s .nm{font-size:10.5px; font-weight:600}
-.seg.h-s{padding-top:1px}
-.ghost{
-  position:absolute; left:8%; right:8%; text-align:center;
-  font-size:11px; color:var(--muted); font-style:italic; opacity:.75; pointer-events:none;
-}
-.crownrail{position:relative; z-index:1}
-.crown{
-  position:absolute; left:6px; width:12px; border-radius:6px;
-  border:1.5px solid var(--gold);
-  background:color-mix(in srgb, var(--gold) 22%, transparent);
-  cursor:default;
-}
-.crown svg{position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:13px; height:11px; fill:var(--gold)}
-.crown:hover{background:color-mix(in srgb, var(--gold) 40%, transparent)}
-#tip{
-  position:fixed; z-index:50; max-width:320px; display:none;
-  background:var(--panel); color:var(--ink);
-  border:1px solid color-mix(in srgb, var(--ink) 22%, transparent);
-  border-radius:6px; padding:9px 11px; font-size:12.5px; line-height:1.45;
-  box-shadow:0 6px 22px rgba(0,0,0,.18); pointer-events:none;
-}
-#tip .t-nm{font-weight:700; font-size:13.5px}
-#tip .t-yr{color:var(--muted); font-variant-numeric:tabular-nums; margin-bottom:4px}
-#tip .t-chips{margin-top:5px; display:flex; gap:5px; flex-wrap:wrap}
-#tip .chip{font-size:10px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--hair); border-radius:9px; padding:1px 7px; color:var(--muted)}
 footer{margin:46px 0 60px}
 footer h2{
   font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:23px;
@@ -209,50 +106,241 @@ details{margin:8px 0; max-width:74ch}
 summary{cursor:pointer; font-weight:600; font-size:14px; color:var(--ink)}
 details p{font-size:13.5px; color:var(--muted); margin:6px 0 4px}
 .colo{margin-top:34px; padding-top:14px; border-top:1px solid var(--hair); font-size:12.5px; color:var(--muted)}
-@media (prefers-reduced-motion: no-preference){
-  .seg{transition:border-color .12s ease}
+html{scroll-padding-top:calc(var(--nav,68px) + 48px);color-scheme:light dark}
+:root{--serif:Fraunces,Georgia,serif;--accent:color-mix(in srgb,var(--gold) 64%,var(--ink));--rail:80px;--columns:var(--rail) repeat(3,minmax(0,1fr)) 22px}
+.wrap{max-width:1320px;padding:0 clamp(12px,3vw,46px)}
+header.hd{padding:32px 0 16px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center}
+h1{font-size:clamp(30px,4vw,49px);margin:0}
+header .sub{grid-column:1/-1;max-width:none;margin:4px 0;font-size:16px}
+.byline{grid-column:2;grid-row:1;margin:0}
+.topline,.line,.between,nav,#exact,.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.topline{grid-column:1/-1;flex-wrap:wrap;font-size:13px;color:var(--muted);gap:4px 15px}
+.topline a,.text{background:transparent;border:0;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+button,input,select{background:var(--surface);font:inherit;font-size:14px;color:inherit;min-height:40px;border:1px solid color-mix(in srgb,var(--muted) 50%,var(--hair));border-radius:4px;padding:6px 11px;min-width:0}
+button,select{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--muted)}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:6}
+.primary,.primary:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+nav{position:sticky;top:0;z-index:12;justify-content:space-between;background:var(--surface);border-block:1px solid var(--hair);padding:10px 0}
+#region{font-weight:600;min-width:168px}
+#jump{max-width:220px}
+#year{width:76px;font-variant-numeric:tabular-nums;text-align:center;font-size:16px}
+#exact label{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) min(28vw,330px);gap:24px;align-items:start}
+.chartzone{min-width:0}
+.colhead,.chart{display:grid;grid-template-columns:var(--columns);gap:0 5px}
+.colhead{position:sticky;top:var(--nav,62px);padding:12px 0 9px;background:var(--surface);z-index:9;align-items:center;border-bottom:1px solid var(--hair);font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.colhead span:first-child{font-weight:400;letter-spacing:.05em;color:var(--muted)}
+.chart{position:relative;margin-top:12px}
+.gridlayer{position:absolute;inset:0;pointer-events:none}
+.gl{position:absolute;height:1px;left:0;right:0;background:var(--hair)}
+.gl.era{background:var(--muted)}
+.rail,.col,.crownrail{position:relative;min-width:0}
+.tick{position:absolute;right:3px;transform:translateY(-50%);background:var(--surface);padding:1px 2px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.25}
+.eralbl{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);left:0;font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.seg{position:absolute;display:block;text-align:left;width:100%;min-height:0;left:0;overflow:hidden;color:var(--ink);padding:4px 8px 4px 12px;line-height:1.3;background:color-mix(in oklab,var(--c) var(--mix),var(--surface));border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:3px;align-content:start}
+.seg.alt{background:color-mix(in oklab,var(--c) var(--mixalt),var(--surface))}
+.seg::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c)}
+.seg.contested::before{background:repeating-linear-gradient(180deg,var(--c) 0 7px,transparent 7px 12px)}
+.seg.noleader{--c:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--muted) 13%,transparent) 5px 6px),var(--panel)}
+.seg.selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg .nm{display:block;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.seg .yr{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.seg .nt{display:-webkit-box;-webkit-line-clamp:var(--lines);-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:13px;line-height:1.4}
+.seg .nm sup{font-size:11px;color:inherit}
+.seg.short .nm,.seg .yr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seg.short .nm{display:block}
+.ghost{position:absolute;top:0;left:0;right:0;text-align:center;padding:12px 6px;font-size:13px;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.crown{position:absolute;inset-inline:0;min-height:0;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--accent);padding:0;display:flex;justify-content:center;align-items:flex-start}
+.crown svg,.crown-icon{width:18px;height:16px;vertical-align:middle;fill:var(--accent)}
+.crown-icon{margin:auto}
+#marker{position:absolute;z-index:5;pointer-events:none;border-top:2px solid var(--ink);left:var(--rail);right:0;opacity:.8}
+#marker::before{content:"";position:absolute;left:-6px;top:-5px;width:8px;height:8px;background:var(--ink);border-radius:50%}
+#aside{position:sticky;top:calc(var(--nav,62px) + 10px);max-height:calc(100dvh - var(--nav,62px) - 20px);overflow:auto;padding:0 4px}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--muted);text-transform:uppercase}
+h2{font:600 26px/1.14 var(--serif);margin:4px 0 12px}
+#comparison h2{font-size:30px;margin-bottom:7px}
+#previous,#next{padding:5px 12px;font-size:18px}
+#choices{display:grid;gap:5px;margin:12px 0}
+#choices button,#matches button{position:relative;text-align:left;padding:9px 13px;border:1px solid var(--hair)}
+#choices button{border-left:5px solid var(--c,var(--muted))}
+#choices button[aria-pressed=true]{background:var(--panel);border-color:var(--ink);border-left-color:var(--c,var(--muted))}
+#choices button span,#matches button span{display:block}
+#choices b{font-weight:650;font-size:15px}
+#detail{font-size:14px;margin:14px 0;line-height:1.48}
+#detail h3{font:600 20px/1.22 var(--serif);margin:0}
+#detail p{margin:6px 0}
+.small{font-size:13px;color:var(--muted)}
+#match{font-size:13px;color:var(--accent);font-weight:600}
+#match:empty{display:none}
+#aside>.small{border-top:1px solid var(--hair);padding-top:8px}
+.seg{display:flex;flex-direction:column;align-items:stretch}
+.seg>*{flex:none}
+#marker{left:calc(var(--rail) + 6px)}
+.col,.crownrail{z-index:6}
+#detail .small{margin:4px 0}
+#compare{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0;font-size:13px}
+.lg{display:inline-flex;gap:6px;align-items:center}
+.lg i{width:12px;height:12px;display:inline-block;border-radius:2px;flex:none}
+.lg.hatch i{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px)}
+dialog{width:min(580px,95vw);max-height:92dvh;background:var(--surface);color:var(--ink);padding:20px 22px;border:1px solid var(--hair);border-radius:7px;box-shadow:0 12px 44px #0003;overscroll-behavior:contain}
+dialog::backdrop{background:#14222e77}
+dialog[open]#lookup{display:flex;gap:10px;flex-direction:column;height:min(680px,90dvh)}
+dialog h2{margin:0}
+#search{width:100%;min-height:44px;font-size:16px}
+#matches{display:grid;gap:5px;overflow:auto;align-content:start;padding:3px}
+#matches button{min-height:64px}
+#matches button:hover{border-color:var(--ink)}
+#tip{position:fixed;z-index:20;max-width:min(310px,90vw);background:var(--surface);color:var(--ink);border:1px solid var(--hair);padding:10px 14px;box-shadow:0 6px 20px #0002;pointer-events:none;font-size:13px}
+#tip b{display:block}
+footer{border-top:1px solid var(--hair)}
+@media(max-width:1000px){
+ .grid{grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+ #region{min-width:auto;max-width:150px}
+ #jump{max-width:165px}
+ #exact label{display:none}
+ .seg .nm{font-size:13px}.seg .nt{font-size:12px}
+}
+@media(max-width:855px){
+ .wrap{padding:0 13px}
+ .grid{display:block}
+ #aside{display:none}
+ #compare{display:block}
+ #exact{gap:5px}
+ nav,.line{gap:5px}
+ #region,#jump{max-width:134px}
+ #year{width:66px}
+ button,input,select{padding:6px 8px}
+ header.hd{display:block;padding:18px 0 12px}
+ header .sub{font-size:15px}
+ .byline{margin:6px 0}
+}
+@media(max-width:705px){
+ :root{--rail:58px;--columns:var(--rail) repeat(3,minmax(0,1fr)) 16px}
+ nav{display:grid;gap:6px;padding:6px 0}
+ .line,#exact{display:grid}
+ .line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ #exact{grid-template-columns:1fr 1fr 1fr 1fr}
+ #year,#region,#jump,.line select{max-width:none;width:100%;min-width:0}
+ .colhead,.chart{gap:0 3px}
+ .colhead{font-size:12px;letter-spacing:.02em;text-transform:none;padding-block:9px}
+ .seg{padding:5px 3px 3px 8px}
+ .seg::before{width:4px}
+ .seg .nm{font-size:12px;-webkit-line-clamp:3}
+ .seg .yr{white-space:normal;font-size:11px}
+ .seg .nt{display:none}
+ .eralbl{display:none}
+ .ghost{font-size:12px;padding:9px 2px}
+ .tick{font-size:10px;right:0}
+ .crown svg,.crown-icon{width:14px}
+ .topline{gap:4px 10px}
+ .topline .small{display:block;width:100%;font-size:12px}
+ dialog{padding:16px}
+}
+@media(max-width:375px){
+ .wrap{padding-inline:7px}
+ :root{--rail:51px}
+ .colhead{font-size:11px}
+ .tick{font-size:9px}
+ .seg .nm{font-size:11.5px}
+ button,input,select{padding:5px;font-size:13px}
+}
+@media(max-height:420px){
+ header.hd{padding:8px 0}
+ header.hd .sub{font-size:13px}
+ header.hd .byline{margin:3px 0}
+ nav{padding-block:3px}
+ nav button,nav input,nav select{min-height:32px}
+ .colhead{padding-block:4px}
 }
 </style>
-
+</head>
+<body>
 <div class="wrap">
 <header class="hd">
   <h1>The Three Crowns</h1>
-  <p class="sub">The leading mercantile, naval, and land power, from the Bronze Age to the present. One chart for the whole world, and one for each of nine regions.</p>
+  <p class="sub">The leading mercantile, naval, and land power, from the Bronze Age to 2026. One chart for the whole world, and one for each of nine regions.</p>
   <p class="byline">Amritanshu Prasad · <a href="https://thenextfrontier.blog">thenextfrontier.blog</a></p>
-  <div class="howto">
-    <b>How to read this.</b> Each column names the state judged strongest in that arena at the time. Regional charts crown the leading power in that region's arena, including outside powers acting in it. The axis expands toward the present: a pixel covers about two years at the top and about three months at the bottom. A <b>dashed spine</b> means the crown is contested. A <b>&deg;</b> marks a regional crown on the world chart, supreme in its own maritime or continental world but not globally. <b>Hatched blocks</b> mean no clear leader. Gold bars on the right mark triple crowns, one power holding all three at once. Hover or tap any block for the reasoning.
+
+  <div class="topline">
+    <span class="small">Select a block to compare all three powers in that year.</span>
+    <button id="key" class="text">How to read the chart</button>
+    <a href="#method">Method and caveats</a>
   </div>
-  <div class="legend" id="legend"></div>
 </header>
-
-<div class="chartzone">
-<div class="regiontabs" id="regiontabs"></div>
-<div class="colhead">
-  <div></div>
-  <div><span class="th">Mercantile</span><br><span class="td">who moves the goods</span></div>
-  <div><span class="th">Naval</span><br><span class="td">who rules the sea</span></div>
-  <div><span class="th">Land</span><br><span class="td">who wins on the ground</span></div>
-  <div></div>
+<nav aria-label="Timeline controls">
+  <div class="line">
+   <select id="region" aria-label="Choose a region"></select>
+   <select id="jump" aria-label="Jump to an era or triple crown"></select>
+   <button id="find">Find</button>
+  </div>
+  <form id="exact">
+    <label for="year">Go to year</label>
+    <input id="year" aria-label="Year" type="text" inputmode="numeric" pattern="[0-9]{1,4}" required>
+    <select id="era" aria-label="Era"><option>BCE</option><option>CE</option></select>
+    <button class="primary" type="submit">Go</button>
+    <button type="button" id="compare">Compare</button>
+  </form>
+</nav>
+<div class="grid">
+ <div class="chartzone">
+  <div class="colhead"><span>Year</span><span>Mercantile</span><span>Naval</span><span>Land</span><span id="symbol" title="Triple crowns"></span></div>
+  <div class="chart" id="chart">
+   <div class="gridlayer" id="grid"></div>
+   <div class="rail" id="rail"></div>
+   <div class="col" id="col-m"></div>
+   <div class="col" id="col-n"></div>
+   <div class="col" id="col-l"></div>
+   <div class="crownrail" id="crownrail"></div>
+   <div id="marker"></div>
+  </div>
+ </div>
+ <aside id="aside">
+  <section id="comparison">
+    <div class="eyebrow" id="scope"></div>
+    <div class="between"><h2 id="when" aria-live="polite"></h2>
+      <div class="row"><button id="previous" aria-label="Previous change" title="Previous change">←</button><button id="next" aria-label="Next change" title="Next change">→</button></div>
+    </div>
+    <div id="match"></div>
+    <div id="choices"></div>
+    <div id="detail"></div>
+  </section>
+  <p class="small">The dates and rankings reflect the original July 2026 judgments. Short intervals take extra space.</p>
+ </aside>
 </div>
+<dialog id="sheet" aria-label="Compare three crowns">
+ <div class="between"><h2>Comparison</h2><button data-close>Close</button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="between"><h2 id="helpTitle">Reading the chart</h2><button data-close>Close</button></div>
+ <p>Each column names the power judged strongest in that arena. A regional chart can include outside powers acting in that region.</p>
+ <p>A <b>dashed edge</b> means a contested lead. The ° symbol marks a regional lead on the world chart. Hatching means no clear leader.</p>
+ <p>The gold bars mark a match across all three columns. They use the original chart’s families or ruling houses. A shared colour can cover several states, so check the three names for that year.</p>
+ <p>The scale expands towards 2026 and allows extra room for short intervals. At a handover year the comparison shows the incoming leader. The arrows step between changes.</p>
+ <div class="eyebrow" id="legendname"></div>
+ <div class="legend" id="legend"></div>
+</dialog>
+<dialog id="lookup" aria-label="Find a power">
+ <div class="between"><h2>Find a power</h2><button data-close>Close</button></div>
+ <input id="search" type="search" placeholder="Try Rome, Yuan, or Chola" aria-label="Power or family" autofocus>
+ <select id="where" aria-label="Search scope"><option value="here">This chart</option><option value="all">All ten charts</option></select>
+ <div class="small" id="count" role="status"></div>
+ <div id="matches"></div>
+</dialog>
+<div id="tip" hidden></div>
 
-<div class="chart" id="chart">
-  <div class="gridlayer" id="grid"></div>
-  <div class="rail" id="rail"></div>
-  <div class="col" id="col-m"></div>
-  <div class="col" id="col-n"></div>
-  <div class="col" id="col-l"></div>
-  <div class="crownrail" id="crownrail"></div>
-</div>
-</div>
-
-<footer>
+<footer id="method" tabindex="-1">
   <div id="worldnotes">
   <h2>Reading the crowns together</h2>
   <ul>
-    <li><b>Only three powers ever wore all three world crowns at once.</b> Rome from 166 BCE to 400 CE (566 years, counting the whole Roman state, East and West), the Mongol-Yuan imperium from 1279 to 1300 (counting the house of Genghis Khan across its khanates), and the United States from 1991 to 2013. Each triple crown was shorter than the last.</li>
+    <li><b>Three powers hold all three world crowns at once on this chart.</b> Rome from 166 BCE to 400 CE (565 years, counting the whole Roman state, East and West), the Mongol-Yuan imperium from 1279 to 1300 (counting the house of Genghis Khan across its khanates), and the United States from 1991 to 2013. Each triple crown was shorter than the last.</li>
     <li><b>Britain never held the world land crown.</b> The archetypal sea power held trade and the sea together for two centuries, from 1713 to 1916 with edges contested, and never once fielded the world's strongest army. Mahan built a whole theory on this.</li>
     <li><b>Double crowns cluster in two patterns.</b> Trade plus sea (Song China 1130-1279, the Dutch Republic 1639-1652, Britain) and trade plus land (the Abbasids 750-861). Ming China briefly held sea plus land, 1405-1433, then scuttled the fleet.</li>
-    <li><b>The present is split.</b> China has led trade since 2013. The United States holds the sea and land crowns, and both are now contested, at sea by hull count since about 2020, on land since about 2014. The 22-year American triple crown is the shortest on the chart.</li>
+    <li><b>In 2026 the crowns are split.</b> China has led trade since 2013. The United States holds the sea and land crowns, and both are now contested, at sea by hull count since about 2020, on land since about 2014. The 22-year American triple crown is the shortest on the chart.</li>
     <li><b>Mercantile and naval leadership usually travel together, but the lags are where the drama is.</b> The Dutch led trade for half a century before briefly leading at sea. The US led trade from 1916 but took the naval crown only in 1943. China took the trade crown in 2013 and is now pressing the naval one.</li>
   </ul>
   </div>
@@ -277,11 +365,10 @@ details p{font-size:13.5px; color:var(--muted); margin:6px 0 4px}
   </details>
   </div>
 
-  <div class="colo" id="colo">Compiled July 5, 2026, by thirteen parallel Claude research agents and one editor. Time axis: 0.55 px per year before 500 CE, then 1.05, then 2.4, then 4 px per year from 1815.</div>
+  <div class="colo" id="colo">Compiled July 5, 2026, by thirteen parallel Claude research agents and one editor. The scale expands toward 2026. Short intervals get extra space for legibility.</div>
 </footer>
 </div>
 
-<div id="tip"></div>
 
 <script>
 const ERAS=[
@@ -846,31 +933,6 @@ segments:[
 
 const REGION_ORDER=["world","americas","europe","med","mideast","africa","eastasia","indianocean","southasia","seasia"];
 
-// ---- helpers ----
-function rateAt(y){for(const e of ERAS){if(y>=e.from&&y<e.to)return e.rate}return ERAS[ERAS.length-1].rate}
-function fmtYr(y){return y<0?(-y)+" BCE":(y<1000?y+" CE":""+y)}
-function fmtSpan(s,e){return fmtYr(s)+" – "+fmtYr(e)}
-
-const chart=document.getElementById("chart");
-const grid=document.getElementById("grid"), rail=document.getElementById("rail");
-const tip=document.getElementById("tip");
-const cols={m:document.getElementById("col-m"),n:document.getElementById("col-n"),l:document.getElementById("col-l")};
-const cr=document.getElementById("crownrail");
-const lg=document.getElementById("legend");
-const CROWNSVG="<svg viewBox='0 0 24 20'><path d='M2 17 L4 6 L9 11 L12 2 L15 11 L20 6 L22 17 Z'/></svg>";
-
-function showTipHTML(html,ev){tip.innerHTML=html;tip.style.display="block";moveTip(ev)}
-function moveTip(ev){
-  const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
-  let x=ev.clientX+pad, y=ev.clientY+pad;
-  if(x+w>innerWidth-8)x=ev.clientX-w-pad;
-  if(y+h>innerHeight-8)y=ev.clientY-h-pad;
-  tip.style.left=Math.max(4,x)+"px"; tip.style.top=Math.max(4,y)+"px";
-}
-function hideTip(){tip.style.display="none"}
-document.addEventListener("click",hideTip);
-document.addEventListener("scroll",hideTip,{passive:true});
-
 function computeCrowns(segs){
   const bs=[...new Set(segs.flatMap(x=>[x.s,x.e]))].sort((a,b)=>a-b);
   const crowns=[]; let cur=null;
@@ -889,111 +951,148 @@ function computeCrowns(segs){
   return crowns;
 }
 
-function render(regionKey){
-  const R=REGION_DATA[regionKey];
-  if(!R)return;
-  const SEG=R.segments;
-  // time scale
-  const bounds=[...new Set(SEG.flatMap(x=>[x.s,x.e]))].sort((a,b)=>a-b);
-  const Y=new Map(); Y.set(bounds[0],0); let acc=0;
-  for(let i=1;i<bounds.length;i++){
-    acc+=Math.max((bounds[i]-bounds[i-1])*rateAt((bounds[i-1]+bounds[i])/2),MIN_GAP);
-    Y.set(bounds[i],acc);
-  }
-  const yOf=yr=>{
-    if(Y.has(yr))return Y.get(yr);
-    let i=0; while(i<bounds.length-1&&bounds[i+1]<yr)i++;
-    const a=bounds[i],b=bounds[i+1];
-    return Y.get(a)+(Y.get(b)-Y.get(a))*(yr-a)/(b-a);
+const $=id=>document.getElementById(id);
+const chart=$('chart'),rail=$('rail'),grid=$('grid'),lg=$('legend'),tip=$('tip');
+const tracks=['m','n','l'];
+const names={m:'Mercantile',n:'Naval',l:'Land'};
+const mobile=matchMedia('(max-width:855px)'),compact=matchMedia('(max-width:705px)');
+const fmtYr=y=>Math.abs(y)+(y<0?' BCE':' CE');
+const span=x=>fmtYr(x.s)+' – '+fmtYr(x.e);
+// Count elapsed years without inserting a civil year zero.
+const axis=y=>y<0?y+1:y;
+const elapsed=x=>axis(x.e)-axis(x.s);
+const emblem='<svg class="crown-icon" aria-hidden="true" viewBox="0 0 24 20"><path d="M2 17 L4 6 L9 11 L12 2 L15 11 L20 6 L22 17 Z"/></svg>';
+$('symbol').innerHTML=emblem;
+const title=x=>x.f==='none'&&x.n==='Contested'?'No clear leader':x.n;
+const tags=x=>[x.c&&'Contested',x.r&&'Regional crown',x.f==='none'&&'No clear leader'].filter(Boolean).join(' · ');
+function make(tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  return el;
+}
+let active='world',year=-2600,track='l',bounds=[],crowns=[],yOf,blocks=new Map();
+const first=()=>bounds[0], last=()=>bounds.at(-1);
+const at=(x,y)=>x.s<=y&&(x.e>y||x.e===last()&&y===last());
+const holds=t=>REGION_DATA[active].segments.find(x=>x.t===t&&at(x,year));
+const group=(r,x)=>HOUSELABELS[x.house]||r.families[x.f]||FAMLABELS[x.f]||x.f;
+const crownLabel=c=>active==='world'&&c.key==='rome'?'Rome':HOUSELABELS[c.key]||REGION_DATA[active].families[c.key]||FAMLABELS[c.key]||c.key;
+function hideTip(){tip.hidden=true;}
+function bindTip(el,heading,copy){
+  el.onpointermove=e=>{
+    if(e.pointerType==='touch')return;
+    tip.replaceChildren(make('b',heading),make('span',copy));
+    tip.hidden=false;
+    const left=e.clientX+16+tip.offsetWidth<innerWidth?e.clientX+14:e.clientX-tip.offsetWidth-14;
+    tip.style.left=Math.max(4,left)+'px';
+    tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+16))+'px';
   };
-  chart.style.height=acc+"px";
-  grid.innerHTML=""; rail.innerHTML=""; cr.innerHTML=""; lg.innerHTML="";
-  for(const t of["m","n","l"])cols[t].innerHTML="";
-  hideTip();
-
-  // ticks
-  const T0=bounds[0], T1=bounds[bounds.length-1];
-  const TICKS=[];
-  for(let y=-3000;y<=250;y+=250)TICKS.push(y);
-  for(let y=500;y<1500;y+=100)TICKS.push(y);
-  for(let y=1500;y<1815;y+=50)TICKS.push(y);
-  for(let y=1815;y<=2025;y+=25)TICKS.push(y);
-  TICKS.push(2026);
-  for(const t of TICKS){
-    if(t<T0||t>T1)continue;
-    const gl=document.createElement("div"); gl.className="gl"; gl.style.top=yOf(t)+"px"; grid.appendChild(gl);
-    const tk=document.createElement("div"); tk.className="tick"; tk.style.top=yOf(t)+"px";
-    tk.innerHTML="<span>"+(t===2026?"now":fmtYr(t))+"</span>"; rail.appendChild(tk);
+  el.onpointerleave=hideTip;
+  el.onpointerdown=hideTip;
+}
+document.addEventListener('scroll',hideTip,{passive:true});
+function position(el,top,height){
+  el.style.top=top+'px';
+  if(height!==undefined)el.style.height=height+'px';
+}
+function row(layer,el,top,height){
+  position(el,top,height);
+  layer.append(el);
+  return el;
+}
+function render(regionKey){
+  const R=REGION_DATA[regionKey],SEG=R.segments;
+  active=regionKey;
+  $('region').value=active;
+  grid.replaceChildren(); rail.replaceChildren(); lg.replaceChildren(); $('crownrail').replaceChildren();
+  tracks.forEach(t=>$('col-'+t).replaceChildren());
+  blocks.clear();
+  bounds=[...new Set(SEG.flatMap(x=>[x.s,x.e]))].sort((a,b)=>a-b);
+  crowns=computeCrowns(SEG);
+  // Preserve a single axis across all lanes. Expand short spans only where
+  // necessary so even a brief reign remains readable and selectable.
+  const Y=new Map([[first(),0]]);
+  const natural=(a,b)=>ERAS.reduce((sum,e)=>sum+Math.max(0,Math.min(axis(b),axis(e.to))-Math.max(axis(a),axis(e.from)))*e.rate,0);
+  const minimum=compact.matches?61:42;
+  for(let i=1;i<bounds.length;i++){
+    const a=bounds[i-1],b=bounds[i];
+    let y=Y.get(a)+Math.max(natural(a,b),10);
+    for(const sg of [...SEG,...crowns]) if(sg.e===b) y=Math.max(y,Y.get(sg.s)+minimum);
+    Y.set(b,y);
   }
+  yOf=y=>{
+    if(Y.has(y))return Y.get(y);
+    const i=bounds.findIndex(b=>b>y),a=bounds[i-1],b=bounds[i];
+    return Y.get(a)+(Y.get(b)-Y.get(a))*natural(a,y)/natural(a,b);
+  };
+  chart.style.height=yOf(last())+'px';
+  const ticks=new Set([first(),last(),1]);
+  for(let t=-3000;t<=2026;t+=t<0?250:t<1500?100:t<1800?50:25) if(t&&t>first()&&t<last())ticks.add(t);
+  const tickPositions=[];
+  for(const t of [first(),last(),...[...ticks].sort((a,b)=>a-b)]){
+    if(t<first()||t>last()||tickPositions.some(pos=>Math.abs(pos-yOf(t))<24))continue;
+    tickPositions.push(yOf(t));
+    row(grid,make('div','','gl'),yOf(t));
+    row(rail,make('span',fmtYr(t),'tick'),yOf(t));
+  }
+  const jump=$('jump');
+  jump.replaceChildren(new Option('Jump to…',''));
+  const addGroup=label=>{const g=make('optgroup','');g.label=label;jump.append(g);return g;};
+  const eras=addGroup('Periods');
   for(const e of ERABANDS){
-    if(e.to<=T0)continue;
-    const top=yOf(Math.max(e.from,T0));
-    const gl=document.createElement("div"); gl.className="gl era"; gl.style.top=top+"px"; grid.appendChild(gl);
-    const lb=document.createElement("div"); lb.className="eralbl";
-    lb.style.top=(top+10)+"px"; lb.textContent=e.label; rail.appendChild(lb);
+    if(e.to<=first())continue;
+    const y=Math.max(e.from,first());
+    row(grid,make('div','','gl era'),yOf(y));
+    row(rail,make('span',e.label,'eralbl'),yOf(y)+9);
+    eras.append(new Option(e.label+' · '+fmtYr(y),y));
   }
-  for(const e of ERAS){
-    if(e.to<=T0)continue;
-    const chip=document.createElement("div"); chip.className="scalechip";
-    chip.style.top=(yOf(Math.max(e.from,T0))+4)+"px"; chip.textContent=e.chip; rail.appendChild(chip);
+  eras.append(new Option(fmtYr(last()),last()));
+  const matches=addGroup('Triple crowns by family');
+  for(const c of crowns){
+    const text=crownLabel(c)+' · '+span(c);
+    matches.append(new Option(text,c.s));
+    const b=make('button','','crown');
+    b.setAttribute('aria-label','Shared crown · '+text);
+    b.innerHTML=emblem;
+    b.onclick=()=>choose(c.s,'m',true);
+    bindTip(b,text,'All three columns share a family or house for '+elapsed(c)+' years.');
+    row($('crownrail'),b,yOf(c.s)+1,yOf(c.e)-yOf(c.s)-2);
   }
-
-  // segments
-  const prevFam={m:null,n:null,l:null}, prevAlt={m:false,n:false,l:false};
-  for(const sg of SEG){
-    const el=document.createElement("div");
-    const top=yOf(sg.s), h=yOf(sg.e)-yOf(sg.s);
-    el.className="seg"+(sg.c?" contested":"")+(sg.f==="none"?" noleader":"");
-    if(sg.f!=="none"){
-      el.style.setProperty("--c","var(--f-"+sg.f+")");
-      if(prevFam[sg.t]===sg.f){prevAlt[sg.t]=!prevAlt[sg.t]; if(prevAlt[sg.t])el.classList.add("alt");}
-      else prevAlt[sg.t]=false;
+  const prev={};
+  for(const x of SEG){
+    const col=$('col-'+x.t),h=yOf(x.e)-yOf(x.s);
+    const b=make('button','','seg');
+    b.classList.toggle('contested',!!x.c);
+    b.classList.toggle('noleader',x.f==='none');
+    b.classList.toggle('short',!compact.matches&&h<58);
+    if(x.f!=='none'){
+      b.style.setProperty('--c','var(--f-'+x.f+')');
+      if(prev[x.t]===x.f)b.classList.add('alt');
     }
-    prevFam[sg.t]=sg.f;
-    el.style.top=(top+1)+"px"; el.style.height=Math.max(h-2,14)+"px";
-    const reg=sg.r?"<sup>&deg;</sup>":"";
-    if(h>=64){el.innerHTML="<div class='nm'>"+sg.n+reg+"</div><div class='yr'>"+fmtSpan(sg.s,sg.e)+"</div><div class='nt'>"+sg.note+"</div>";}
-    else if(h>=36){el.innerHTML="<div class='nm'>"+sg.n+reg+"</div><div class='yr'>"+fmtSpan(sg.s,sg.e)+"</div>";}
-    else{el.classList.add("h-s");el.innerHTML="<div class='nm'>"+sg.n+reg+"</div>";}
-    const tipHTML=()=> "<div class='t-nm'>"+(sg.n==="Contested"?"No clear leader":sg.n)+"</div>"
-      +"<div class='t-yr'>"+fmtSpan(sg.s,sg.e)+" · "+(sg.e-sg.s)+" years</div>"
-      +"<div>"+sg.note+"</div>"
-      +((sg.c||sg.r||sg.f==="none")?"<div class='t-chips'>"+[sg.c?"Contested":null,sg.r?"Regional crown":null,sg.f==="none"?"No clear leader":null].filter(Boolean).map(c=>"<span class='chip'>"+c+"</span>").join("")+"</div>":"");
-    el.addEventListener("mouseenter",ev=>showTipHTML(tipHTML(),ev));
-    el.addEventListener("mousemove",moveTip);
-    el.addEventListener("mouseleave",hideTip);
-    el.addEventListener("click",ev=>{showTipHTML(tipHTML(),ev);ev.stopPropagation();});
-    cols[sg.t].appendChild(el);
+    prev[x.t]=b.classList.contains('alt')?null:x.f;
+    b.setAttribute('aria-label',[names[x.t],title(x),span(x),tags(x)].filter(Boolean).join(' · '));
+    const nm=make('span',title(x),'nm');
+    if(x.r)nm.append(make('sup','°'));
+    b.append(nm);
+    if(h>=(compact.matches?113:79)) b.append(make('span',span(x).replace(/ (BCE|CE)/g,'\u00a0$1'),'yr'));
+    if(h>=122&&!compact.matches){
+      b.style.setProperty('--lines',Math.min(5,Math.floor((h-76)/19)));
+      b.append(make('span',x.note,'nt'));
+    }
+    bindTip(b,title(x)+' · '+span(x),x.note);
+    b.onclick=()=>choose(at(x,year)?year:x.s,x.t,true);
+    row(col,b,yOf(x.s)+1,h-2);
+    blocks.set(x,b);
   }
-
-  // ghost notes for late-starting tracks
-  for(const t of["m","n","l"]){
-    const tsegs=SEG.filter(x=>x.t===t);
-    if(!tsegs.length)continue;
-    const tstart=Math.min(...tsegs.map(x=>x.s));
-    if(yOf(tstart)-yOf(T0)>=90){
-      const gh=document.createElement("div"); gh.className="ghost";
-      gh.style.top=((yOf(T0)+yOf(tstart))/2-8)+"px";
-      gh.textContent="No clear "+TRACKNAMES[t]+" leader identifiable before "+(tstart<0?"about ":"")+fmtYr(tstart);
-      cols[t].appendChild(gh);
+  for(const t of tracks){
+    const start=Math.min(...SEG.filter(x=>x.t===t).map(x=>x.s));
+    if(yOf(start)>130){
+      const ghost=make('div','No '+TRACKNAMES[t]+' ranking before '+fmtYr(start),'ghost');
+      $('col-'+t).append(ghost);
     }
   }
-
-  // triple crowns (computed; same family, or same house where set)
-  for(const c of computeCrowns(SEG)){
-    const land=SEG.find(x=>x.t==="l"&&x.s<=(c.s+c.e)/2&&x.e>(c.s+c.e)/2);
-    const label=HOUSELABELS[c.key]||((land&&land.n)||FAMLABELS[c.key]||c.key);
-    const el=document.createElement("div"); el.className="crown";
-    el.style.top=(yOf(c.s)+1)+"px"; el.style.height=Math.max(yOf(c.e)-yOf(c.s)-2,10)+"px";
-    el.innerHTML=CROWNSVG;
-    const html="<div class='t-nm'>♛ "+label+"</div><div class='t-yr'>"+fmtSpan(c.s,c.e)+"</div><div>Triple crown: one power holding trade, sea, and land at once, for "+(c.e-c.s)+" years.</div>";
-    el.addEventListener("mouseenter",ev=>showTipHTML(html,ev));
-    el.addEventListener("mousemove",moveTip);
-    el.addEventListener("mouseleave",hideTip);
-    cr.appendChild(el);
-  }
-
-  // legend (families present in this region)
+  $('legendname').textContent=R.label+' · Colour key';
+    // legend (families present in this region)
   const present=new Set(SEG.map(x=>x.f).filter(f=>f&&f!=="none"));
   for(const k of FAMORDER){
     if(!present.has(k))continue;
@@ -1016,22 +1115,138 @@ function render(regionKey){
   }
 }
 
-// region tabs
-const tabs=document.getElementById("regiontabs");
-let active="world";
-for(const k of REGION_ORDER){
-  if(!REGION_DATA[k])continue;
-  const b=document.createElement("button"); b.className="rt"+(k===active?" on":"");
-  b.textContent=REGION_DATA[k].label; b.dataset.k=k;
-  b.addEventListener("click",()=>{
-    if(active===b.dataset.k)return;
-    active=b.dataset.k;
-    tabs.querySelectorAll(".rt").forEach(x=>x.classList.toggle("on",x.dataset.k===active));
-    render(active);
-    const zone=document.querySelector(".chartzone");
-    if(window.scrollY>zone.offsetTop)window.scrollTo({top:Math.max(zone.offsetTop-8,0)});
-  });
-  tabs.appendChild(b);
+
+
+function compare(){
+  const R=REGION_DATA[active];
+  const current=holds(track);
+  $('scope').textContent=R.label+' · '+ERABANDS.find(e=>year>=e.from&&(year<e.to||year===e.to&&e.to===last())).label;
+  $('when').textContent=fmtYr(year);
+  $('previous').disabled=year===first();
+  $('next').disabled=year===last();
+  const c=crowns.find(x=>at(x,year));
+  $('match').textContent=c?'♛ '+crownLabel(c)+' · '+span(c)+' · '+elapsed(c)+' years':'';
+  const choices=$('choices'),detail=$('detail');
+  const focused=choices.contains(document.activeElement);
+  choices.replaceChildren();
+  for(const t of tracks){
+    const x=holds(t),b=make('button','');
+    if(x&&x.f!=='none') b.style.setProperty('--c','var(--f-'+x.f+')');
+    b.append(make('span',names[t],'eyebrow'),make('b',x?title(x):'No ranking'));
+    b.setAttribute('aria-pressed',t===track);
+    b.onclick=()=>choose(year,t,false);
+    choices.append(b);
+  }
+  if(focused) choices.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  detail.replaceChildren();
+  if(current){
+    detail.append(make('h3',title(current)),make('div',span(current)+' · '+elapsed(current)+' years','small'));
+    if(tags(current))detail.append(make('b',tags(current),'small'));
+    detail.append(make('p',current.note));
+  }else{
+    const x=R.segments.find(x=>x.t===track);
+    detail.append(make('p','This track begins in '+fmtYr(x.s)+'.'));
+  }
+  const shell=$('aside');
+  shell.scrollTop=0;
 }
-render(active);
+function choose(y,t=track,reveal=false,write=true){
+  if(!Number.isInteger(y)||y===0)y=first();
+  year=Math.max(first(),Math.min(y,last()));
+  track=tracks.includes(t)?t:'m';
+  $('year').value=Math.abs(year);
+  $('year').setCustomValidity('');
+  $('era').value=year<0?'BCE':'CE';
+  $('jump').value='';
+  position($('marker'),yOf(year));
+  for(const [x,b] of blocks){
+    b.classList.toggle('selected',at(x,year));
+    b.setAttribute('aria-pressed',x===holds(track));
+  }
+  compare();
+  if(write)history.replaceState(null,'','#'+new URLSearchParams({region:active,year,track}));
+  if(reveal){
+    const offset=document.querySelector('.colhead').offsetHeight+document.querySelector('nav').offsetHeight;
+    const start=chart.getBoundingClientRect().top+scrollY;
+    const target=start+yOf(year)-offset-(innerHeight-offset)*.28;
+    scrollTo(0,Math.max(start-offset-10,target));
+    if(mobile.matches&&!$('sheet').open){
+      $('sheet').append($('comparison'));
+      $('sheet').showModal();
+    }
+  }
+}
+function step(dir){
+  const y=dir===1?bounds.find(b=>b>year):bounds.findLast(b=>b<year);
+  if(y!==undefined)choose(y,track,true);
+}
+$('sheet').onclose=()=>$('aside').prepend($('comparison'));
+$('previous').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('compare').onclick=()=>choose(year,track,true);
+$('exact').onsubmit=e=>{
+  e.preventDefault();
+  const y=Number($('year').value)*($('era').value==='BCE'?-1:1);
+  if(!y||y<first()||y>last()){
+    $('year').setCustomValidity('Enter '+fmtYr(first())+' to '+fmtYr(last())+'. There is no year zero.');
+    $('year').reportValidity();return;
+  }
+  choose(y,track,true);
+};
+$('year').oninput=$('era').onchange=()=>$('year').setCustomValidity('');
+$('jump').onchange=()=>{ if($('jump').value)choose(+$('jump').value,track,true); };
+for(const k of REGION_ORDER)$('region').add(new Option(REGION_DATA[k].label,k));
+$('region').onchange=()=>{
+  const stay=scrollY>document.querySelector('nav').offsetHeight;
+  render($('region').value);choose(year,track,stay);
+};
+$('key').onclick=()=>$('help').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const simplify=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function search(){
+  const q=simplify($('search').value.trim()), list=$('matches');
+  const regions=$('where').value==='here'?[active]:REGION_ORDER;
+  const results=[];
+  for(const k of regions){
+    const r=REGION_DATA[k];
+    for(const x of r.segments){
+      const label=title(x);
+      if(simplify(label+' '+group(r,x)).includes(q))results.push({k,label,x});
+    }
+  }
+  results.sort((a,b)=>Number(simplify(b.label).includes(q))-Number(simplify(a.label).includes(q))||a.x.s-b.x.s);
+  list.replaceChildren();
+  for(const {k,label,x} of results){
+    const b=make('button','');
+    b.append(make('b',label+' · '+names[x.t]),make('span',REGION_DATA[k].label+' · '+span(x),'small'));
+    b.onclick=()=>{
+      $('lookup').close();
+      if(k!==active)render(k);
+      choose(x.s,x.t,true);
+    };
+    list.append(b);
+  }
+  $('count').textContent=results.length?results.length+' matching blocks':'No matches. Try a shorter name or all ten charts.';
+  list.scrollTop=0;
+}
+$('find').onclick=()=>{
+  $('where').value='here'; $('search').value='';
+  search(); $('lookup').showModal();$('search').focus();
+};
+$('where').onchange=$('search').oninput=search;
+$('search').onkeydown=e=>{if(e.key==='Enter')$('matches').firstElementChild?.click();};
+function restore(){
+  if(location.hash==='#method')return;
+  const params=new URLSearchParams(location.hash.slice(1));
+  render(REGION_ORDER.includes(params.get('region'))?params.get('region'):'world');
+  choose(params.has('year')?Number(params.get('year')):first(),params.get('track')||'l',params.has('year'),false);
+}
+new ResizeObserver(([e])=>document.documentElement.style.setProperty('--nav',e.target.offsetHeight+'px')).observe(document.querySelector('nav'));
+compact.onchange=()=>{render(active);choose(year,track,false,false);};
+mobile.onchange=()=>{if(!mobile.matches)$('sheet').close();};
+window.addEventListener('hashchange',restore);
+if(location.hash==='#method'){render('world');choose(first(),'l',false,false);}else restore();
+
+
 </script>
+</body></html>
